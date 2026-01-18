@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel ADM - Lanchonete</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f3f3;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #ffae00;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.container {
+    width: 92%;
+    margin: auto;
+    margin-top: 20px;
+}
+
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #00000022;
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin: 0 0 15px;
+}
+
+input, select, button, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+}
+
+button {
+    background: #ffae00;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff8c00;
+}
+
+.produto-item {
+    background: #fff8e1;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+</style>
+</head>
+<body>
+
+<header>Painel ADM - Lanchonete</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Adicionar Produto</h2>
+
+        <input type="text" id="nomeProduto" placeholder="Nome do produto">
+        <input type="number" id="precoProduto" placeholder="Preço (ex: 18.50)">
+        <textarea id="descProduto" placeholder="Descrição"></textarea>
+
+        <button onclick="adicionarProduto()">Adicionar</button>
+    </div>
+
+    <div class="card">
+        <h2>Produtos Cadastrados</h2>
+        <div id="listaProdutos"></div>
+    </div>
+
+    <div class="card">
+        <h2>Configurações do WhatsApp</h2>
+        <input type="text" id="telefone" placeholder="Número do WhatsApp">
+        <textarea id="mensagemPadrao" placeholder="Mensagem padrão"></textarea>
+        <button onclick="salvarConfig()">Salvar Configuração</button>
+    </div>
+
+</div>
+
+<script>
+
+let produtos = [];
+let config = {
+    telefone: "",
+    mensagem: ""
+};
+
+function adicionarProduto() {
+    let nome = document.getElementById("nomeProduto").value.trim();
+    let preco = document.getElementById("precoProduto").value.trim();
+    let desc = document.getElementById("descProduto").value.trim();
+
+    if (nome === "" || preco === "") {
+        alert("Preencha o nome e preço do produto!");
+        return;
+    }
+
+    produtos.push({ nome, preco, desc });
+
+    atualizarLista();
+    limparCampos();
+}
+
+function atualizarLista() {
+    let lista = document.getElementById("listaProdutos");
+    lista.innerHTML = "";
+
+    produtos.forEach((prod, i) => {
+        lista.innerHTML += `
+            <div class="produto-item">
+                <strong>${prod.nome}</strong> - R$ ${prod.preco}
+                <br>${prod.desc}
+                <br><button onclick="removerProduto(${i})">Remover</button>
+            </div>
+        `;
+    });
+}
+
+function removerProduto(index) {
+    produtos.splice(index, 1);
+    atualizarLista();
+}
+
+function limparCampos() {
+    document.getElementById("nomeProduto").value = "";
+    document.getElementById("precoProduto").value = "";
+    document.getElementById("descProduto").value = "";
+}
+
+function salvarConfig() {
+    config.telefone = document.getElementById("telefone").value;
+    config.mensagem = document.getElementById("mensagemPadrao").value;
+
+    alert("Configuração salva!");
+}
+
+</script>
+
+</body>
+</html>
